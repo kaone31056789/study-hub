@@ -182,6 +182,128 @@ export function AsciiStrip({ units = [], done = 0, total = 0 }) {
 
 /* ASCII sketch for a flashcard, picked from the question's keywords (first match wins). */
 const ART = [
+  [/data communication|five components|syntax, semantics|simplex|duplex|point-to-point|multipoint/i,
+`[Sender] ──msg──► [Receiver]
+    └──── medium ────┘
+  protocol: syntax · semantics · timing`],
+  [/\bOSI\b|seven layers|7 layers|encrypt.*compress/i,
+`7 ┃ Application   HTTP DNS
+6 ┃ Presentation  encrypt
+5 ┃ Session       dialog
+4 ┃ Transport     segment
+3 ┃ Network       packet ◆
+2 ┃ Data link     frame
+1 ┃ Physical      bits`],
+  [/TCP\/IP|LITA|internet layer/i,
+`OSI 7 ──┐
+       ├─► Application
+OSI 4 ─┼─► Transport
+OSI 3 ─┼─► Internet
+OSI 1-2┴─► Link`],
+  [/\bCRC\b|x³ \+ 1|generator poly|11001001/i,
+`11001001 000
+1001 ⊕
+ 1011 ⊕
+ 1001
+  ...
+ rem  011
+send 11001001·011`],
+  [/handshake|SYN|\bFIN\b|sequence number|10001/i,
+`client        server
+  │── SYN ──────►│
+  │◄─ SYN+ACK ───│
+  │── ACK ──────►│
+  │═══ data ════►│`],
+  [/go-back|selective repeat|sliding window|\bGBN\b|\bARQ\b/i,
+`[0][1][2][3][4][5][6][7]
+ └──── window ────┘ →
+ 2 lost: GBN 2,3,4…
+         SR  2 only`],
+  [/\bUDP\b|0045000D|datagram/i,
+`┌────────┬────────┐
+│ src 16 │ dst 16 │
+├────────┼────────┤
+│ len 16 │ chk 16 │
+└────────┴────────┘ 8 B`],
+  [/subnet|netmask|\/2[4-9]|255\.255|CIDR|supernet|hosts/i,
+`192.168.1.0/27
+11111111.11111111.
+11111111.111│00000
+   net 27   │host 5
+mask 255.255.255.224`],
+  [/dijkstra|shortest path|routing|distance vector|link state|\bRIP\b|OSPF/i,
+` R1 ─3─ R3 ─9─ R5
+  6 ╲    2     1│ 4
+     R2 ─7─ R4  R6
+ R1→R6 = 16`],
+  [/ALOHA|CSMA|collision|multiple access|token passing|polling/i,
+`A ▓▓▓▓
+B   ▓▓▓▓   ✗ collision
+C        ▓▓▓▓
+slotted: │▓▓▓│   │▓▓▓│`],
+  [/leaky|token bucket|congestion|choke/i,
+` ▼ ▼▼ ▼▼▼  bursty
+╲~~~~~~~╱
+ ╲~~~~~╱
+   ▼  ▼  ▼   steady`],
+  [/\bDNS\b|domain|resolver|FQDN/i,
+`        .
+   ┌────┼────┐
+  com  edu   in
+   │    │
+ google fhda
+   └─ 142.250.x.x`],
+  [/firewall|IPSec|\bIDS\b/i,
+`trusted   ┃▓┃   internet
+ [LAN] ──►┃▓┃◄── ✗ blocked
+          ┃▓┃◄── ✓ port 443`],
+  [/public key|private key|symmetric|cryptograph|cipher|digital signature/i,
+`plain ─► [🔒 key] ─► x#9@
+x#9@  ─► [🔓 key] ─► plain
+asym: lock pub, open priv`],
+  [/topolog|mesh|\bbus\b|\bring\b|\bstar\b|n\(n ?− ?1\)/i,
+`  ●───●     ●   ●
+  │╲ ╱│      ╲ ╱
+  │ ╳ │       ◉ hub
+  │╱ ╲│      ╱ ╲
+  ●───●     ●   ●`],
+  [/twisted|coax|fib(re|er)|guided|unguided|infrared|microwave/i,
+`twisted  ∿∿∿∿∿∿
+coax     ═[●]═
+fibre    ─╱╲╱╲─► light
+         core│cladding`],
+  [/repeater|\bhub\b|switch|router|gateway|\bNIC\b|bridge/i,
+`L3 router  ◆ IP
+L2 switch  ▣ MAC
+L1 hub     ○ bits
+  └─ PC  PC  PC`],
+  [/nyquist|shannon|bit rate|baud|attenuation|SNR/i,
+`C = 2B·log₂L   (no noise)
+C = B·log₂(1+SNR)
+   ╱╲  ╱╲  ╱╲
+  ╱  ╲╱  ╲╱  ╲`],
+  [/piconet|bluetooth|wi-?fi|802\.11|\bBSS\b|5G/i,
+`     ((AP))
+   ╱  │  ╲
+  📱  💻  📱
+primary + 7 secondaries`],
+  [/IPv6|IPv4|128-bit|header checksum/i,
+`IPv4 ▕32 bits▏
+IPv6 ▕128 bits──────────▏
+hdr  20–60 B → 40 B`],
+  [/\bWWW\b|HTTP|FTP|SMTP|POP3|IMAP|TELNET|SSH|DHCP/i,
+`browser ─GET─► server
+  ◄── 200 OK ──
+:80 http :443 https
+:21 ftp  :25 smtp`],
+  [/hamming|parity|checksum|burst error|single-bit/i,
+`1 0 1 0 1
+0 0 0 0 0  ⊕
+─────────
+1 0 1 0 1 → distance 3`],
+  [/HDLC|PPP|framing|data link/i,
+`│flag│addr│ctrl│ data │FCS│flag│
+ 01111110        ...  01111110`],
   [/wavelet|haar|v_?j|v<sub>j|scaling fun|multiresolution|subband|sub-band/i,
 `┌──┬──┬─────┐
 │LL│LH│     │

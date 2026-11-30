@@ -4,6 +4,15 @@ export const SEASON = { end: '2026-12-07' };
 
 export const SUBJECTS = [
   {
+    id: 'cn',
+    name: 'Computer Networks',
+    short: 'CN',
+    code: '24ITT-302',
+    exam: '2026-12-04',
+    blurb: 'OSI & TCP/IP, media, error control, sliding window, MAC, IP addressing & subnetting, routing, TCP/UDP, DNS, security.',
+    load: () => import('./cn/index.js')
+  },
+  {
     id: 'dip',
     name: 'Introduction to Digital Image Processing',
     short: 'DIP',

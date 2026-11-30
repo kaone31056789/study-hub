@@ -530,7 +530,7 @@ function Confidence({ sid, id }) {
 // ASCII Magic scene behind the flashcard deck, one per unit
 const UNIT_ART = ['ink-in-water', 'spiral-galaxy', 'koi-pond-ripples', 'sea-torii-sunset'];
 // flashcard scenery per subject (falls back to the calm set above)
-const SUBJECT_ART = { dip: ['histogram', 'wave-interference', 'pixel-paint-program', 'ink-in-water'], pblj: ['binary-tree', 'sort-race', 'neural-forward-pass', 'matrix-rain'] };
+const SUBJECT_ART = { dip: ['histogram', 'wave-interference', 'pixel-paint-program', 'ink-in-water'], pblj: ['binary-tree', 'sort-race', 'neural-forward-pass', 'matrix-rain'], cn: ['ocean-waves', 'wave-interference', 'starfield-warp', 'matrix-rain'] };
 function Cards({ ctx }) {
   const { S, meta } = ctx;
   const ART = SUBJECT_ART[meta.id] || UNIT_ART;
