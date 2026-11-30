@@ -4,6 +4,56 @@
 
 const topics = [
 {
+  id: 'c0-story', unit: 0, title: 'Read First: the Whole Subject in One Story', marks: '—', mins: 15,
+  q: 'What actually happens when you type google.com on your phone and press Enter? (This one story covers every unit of the syllabus.)',
+  simple: `<p>Computer Networks is just <b>one journey</b>: a message leaving your phone and reaching Google's computer, and the reply coming back. Every topic in this subject is one step of that journey.</p>
+<p>The trick that makes it understandable: the journey is split into <b>layers</b>. Each layer does <b>one small job</b>, wraps the data in its own envelope, and hands it down. The other side opens the envelopes in reverse order.</p>
+<ul><li><b>Unit 3</b> (top): find Google's address, write the request, make delivery reliable, keep it secure.</li><li><b>Unit 2</b> (middle): pick the route across the Internet, deliver hop by hop, fix errors, take turns on shared wires.</li><li><b>Unit 1</b> (bottom): turn bits into electrical, light or radio signals and push them down a wire or through the air.</li></ul>`,
+  learn: [
+    { title: '1 · Find the address (DNS, Unit 3)', body: `<p>Computers don't know names, they know numbers. Your phone asks <b>DNS</b>, the Internet's phonebook: "what is google.com's number?" Answer: an <b>IP address</b> like 142.250.183.14. → topic <i>DNS</i>.</p>` },
+    { title: '2 · Write the request (HTTP, Unit 3)', body: `<p>The browser writes a message: "GET me the home page". The rules for this message are <b>HTTP</b> (application layer). → topic <i>Application Protocols</i>.</p>` },
+    { title: '3 · Make delivery reliable (TCP, Unit 3)', body: `<p><b>TCP</b> first shakes hands with Google (SYN, SYN+ACK, ACK), cuts the message into numbered pieces called <b>segments</b>, and adds <b>port numbers</b> so the right app receives it. Lost pieces are resent. <b>UDP</b> is the fast, no-guarantee alternative (video calls). → topics <i>TCP</i>, <i>UDP</i>.</p>` },
+    { title: '4 · Find the route (IP & routing, Unit 2)', body: `<p>Each segment goes into a <b>packet</b> with the from/to <b>IP addresses</b>. <b>Routers</b> read the address and pass the packet towards Google using routing tables (built by shortest-path algorithms). Big networks are cut into <b>subnets</b> using a <b>mask</b>. If too much traffic piles up: <b>congestion control</b>. → topics <i>IP addressing</i>, <i>Subnetting</i>, <i>Routing</i>, <i>Congestion</i>.</p>` },
+    { title: '5 · One hop at a time (data link, Unit 2)', body: `<p>Between two neighbouring devices, the packet travels inside a <b>frame</b> with <b>MAC addresses</b>. The frame carries check bits (<b>CRC</b>) so errors are caught; <b>sliding window</b> controls how many frames fly before an "OK" (ACK); on a shared Wi-Fi channel, <b>CSMA</b> decides who talks. → topics <i>DLL</i>, <i>CRC</i>, <i>Sliding window</i>, <i>Multiple access</i>.</p>` },
+    { title: '6 · Bits become signals (physical, Unit 1)', body: `<p>Finally the 0s and 1s become voltages on copper (<b>twisted pair</b>), light pulses in glass (<b>optical fibre</b>) or radio waves (<b>Wi-Fi</b>). Signals get weaker and noisy on the way (<b>attenuation, noise</b>); <b>Nyquist and Shannon</b> say how fast a channel can go. → topics <i>Signals</i>, <i>Media</i>, <i>Wireless</i>.</p>` },
+    { title: '7 · The reply and the guards', body: `<p>Google's server opens the envelopes bottom to top, reads the request and sends the page back the same way. On the path, a <b>firewall</b> blocks strangers and <b>encryption</b> (HTTPS) keeps the page secret. → topics <i>Cryptography</i>, <i>Firewalls</i>.</p>` }
+  ],
+  short: `<p>When you open google.com: DNS turns the name into an IP address → HTTP writes the request → TCP makes delivery reliable (handshake, segments, ports) → IP and routers choose the route (packets) → the data link layer delivers frames hop by hop with error checks (CRC) → the physical layer sends bits as signals over cable, fibre or radio. The reply comes back the same way. This layered journey is the OSI / TCP-IP model.</p>`,
+  answer: `<h3>How to use this subject tonight</h3><p>Don't try to memorise everything. Learn this one story, then for each topic ask: <b>"which step of the story is this?"</b></p>
+<table class="tbl"><tr><th>Step</th><th>Layer</th><th>Data is called</th><th>Address used</th><th>Topics (unit)</th></tr>
+<tr><td>Find Google's number</td><td>Application</td><td>Message</td><td>Domain name → IP</td><td>DNS (3)</td></tr>
+<tr><td>Write the request</td><td>Application</td><td>Message</td><td>URL</td><td>WWW, HTTP, FTP, email (3)</td></tr>
+<tr><td>Reliable delivery to the right app</td><td>Transport</td><td>Segment</td><td>Port number</td><td>TCP, UDP (3)</td></tr>
+<tr><td>Route across the Internet</td><td>Network</td><td>Packet</td><td>IP address</td><td>IPv4/IPv6, subnetting, routing, congestion (2, 3)</td></tr>
+<tr><td>Hop to the next device</td><td>Data link</td><td>Frame</td><td>MAC address</td><td>CRC, sliding window, HDLC/PPP, ALOHA/CSMA (2)</td></tr>
+<tr><td>Send as signals</td><td>Physical</td><td>Bits</td><td>—</td><td>Signals, media, multiplexing, Wi-Fi (1)</td></tr></table>
+<h3>The 12 words you must know</h3><ul>
+<li><b>Protocol</b>: rules both sides follow.</li><li><b>Layer</b>: one job in the journey.</li><li><b>Header</b>: the envelope info each layer adds.</li><li><b>Packet / frame / segment</b>: the data's name at network / data link / transport layer.</li>
+<li><b>IP address</b>: which computer (like a house address). <b>MAC address</b>: which network card (like the person's name). <b>Port</b>: which app (like a room number).</li>
+<li><b>Router</b>: device that chooses the route. <b>Switch</b>: device that connects computers in one building.</li>
+<li><b>ACK</b>: "got it" message. <b>Bandwidth</b>: how wide the pipe is.</li></ul>
+<h3>Which units give the most marks</h3><p>From the official pattern: Unit 3 = 3 two-markers + 2 five-markers + the Q12/Q13 ten-marker (≈ 26 marks). Unit 1 and Unit 2 each = 1 two-marker + 1 five-marker + 1 compulsory ten-marker (≈ 17 marks each).</p>`,
+  dg: [
+    { h: 'Going down at your phone' },
+    { flow: [{ t: 'DNS + HTTP', s: 'Application · message', tone: 'a' }, { t: 'TCP / UDP', s: 'Transport · segment · port', tone: 'u3' }, { t: 'IP + routers', s: 'Network · packet · IP address', tone: 'u2' }, { t: 'Frame + CRC', s: 'Data link · MAC address', tone: 'u1' }, { t: 'Signals', s: 'Physical · cable / fibre / Wi-Fi', tone: 'dim' }], col: true },
+    { note: 'At Google\'s server the same envelopes are opened bottom → top. The reply travels back the same way.' },
+    { h: 'Addresses at each level' },
+    { grid: [{ t: 'Port', s: 'which app (room)', tone: 'u3' }, { t: 'IP address', s: 'which computer (house)', tone: 'u2' }, { t: 'MAC address', s: 'which network card (person)', tone: 'u1' }] }
+  ],
+  quiz: [
+    { q: 'Which turns google.com into an IP address?', o: ['HTTP', 'DNS', 'TCP', 'Router'], a: 1, why: 'DNS is the Internet\'s phonebook.' },
+    { q: 'Data at the network layer is called a', o: ['Frame', 'Segment', 'Packet', 'Bit'], a: 2, why: 'Transport = segment, network = packet, data link = frame.' },
+    { q: 'Which address picks the app on a computer?', o: ['MAC', 'IP', 'Port number', 'URL'], a: 2, why: 'Ports identify processes, e.g. 80 for web.' }
+  ],
+  rev: ['Story: DNS → HTTP → TCP → IP/routing → frame/CRC → signals; reply comes back', 'Data names: message → <b>segment</b> → <b>packet</b> → <b>frame</b> → bits', 'Addresses: <b>port</b> (app) · <b>IP</b> (computer) · <b>MAC</b> (network card)', 'Unit 3 ≈ 26 marks · Unit 1 ≈ 17 · Unit 2 ≈ 17'],
+  trick: 'Envelope inside envelope: <b>"Some People Fear Bits"</b>: Segment, Packet, Frame, Bits (going down).',
+  easy: {
+    en: { s: 'Networks = sending a parcel. Each layer adds a wrapper; the other side removes them.', story: 'Sending a gift to a friend in another city: you look up their address (DNS), write a note (HTTP), pack it in numbered boxes so nothing is lost (TCP), the courier picks the route city to city (IP, routers), each truck carries it to the next depot (data link), and the road itself carries the truck (physical).', words: [['Layer', 'One job in the journey.'], ['Header', 'Label each layer sticks on.'], ['Protocol', 'Rules both sides follow.']], how: ['Learn the 6 steps of the story.', 'Learn the data names: segment, packet, frame.', 'Learn the 3 addresses: port, IP, MAC.', 'Then open each topic and place it in the story.'], exam: 'This page is not a question itself, but it makes every 10-mark answer easier: start answers with where the topic sits in the layers.', yaad: 'Some People Fear Bits.' },
+    bhai: { s: 'Network = parcel bhejna. Har layer ek wrapper lagati hai, dusri taraf utarte hain.', story: 'Dost ko doosre shehar gift: address dhoondo (DNS), note likho (HTTP), numbered boxes mein pack (TCP), courier route chune (IP, router), har truck agle depot tak (data link), sadak (physical).', words: [['Layer', 'Safar ka ek kaam.'], ['Header', 'Har layer ka label.'], ['Protocol', 'Dono taraf ke rules.']], how: ['Kahani ke 6 step.', 'Segment, packet, frame.', 'Port, IP, MAC.', 'Har topic ko kahani mein fit karo.'], exam: 'Har 10-mark answer ki shuruaat: ye topic kis layer pe hai.', yaad: 'Some People Fear Bits.' },
+    gaali: { s: 'Parcel bhejna hai bc, bas itna. Har layer ek packing, udhar khol do.', story: 'Address dhoondha, note likha, box mein pack, courier ne route chuna, truck chala, sadak pe gaya. Poora CN yahi hai gadhe.', words: [['Layer', 'Ek kaam.'], ['Header', 'Label.'], ['Protocol', 'Rules.']], how: ['6 step ratt.', 'Segment-packet-frame.', 'Port-IP-MAC.'], exam: 'Pehle ye padh, baaki sab samajh aayega. Kal paper hai, abhi shuru kar.', yaad: 'Some People Fear Bits.' }
+  }
+},
+{
   id: 'c0-basics', unit: 0, title: 'Data Communication: the 5 Components', marks: '2', mins: 10,
   q: 'What is data communication? Explain its five components, the three data-flow modes and the types of connection.',
   simple: `<p>Data communication = <b>exchanging data between two devices</b> over some medium. Every exchange has five parts:</p>

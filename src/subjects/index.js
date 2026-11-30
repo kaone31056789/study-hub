@@ -8,7 +8,7 @@ export const SUBJECTS = [
     name: 'Computer Networks',
     short: 'CN',
     code: '24ITT-302',
-    exam: '2026-12-04',
+    exam: '2026-12-01',
     blurb: 'OSI & TCP/IP, media, error control, sliding window, MAC, IP addressing & subnetting, routing, TCP/UDP, DNS, security.',
     load: () => import('./cn/index.js')
   },

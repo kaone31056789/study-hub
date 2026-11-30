@@ -63,18 +63,18 @@ const glossary = [
 export default {
   formulas,
   units: { 0: 'Start here', 1: 'Data Communication & Physical Layer', 2: 'Data Link & Network Layer', 3: 'Protocols, Security & Case Studies' },
-  ideaSub: { en: 'No networking background needed. Read this first; the exam answer is further down.' },
+  ideaSub: { en: 'Seeing this for the first time? Read this box and the steps below; they assume zero background. The exam answer comes after.' },
   pyqLabel: 'End-sem 2025-26 paper',
   lbl: { pyq: 'PYQ', asked: 'Asked in 2025-26', filter: 'PYQ', paper: 'Last year\'s paper', paperSub: '2025-26 · with answers', paperLead: 'The full 2025-26 end-semester paper, every question linked to its complete answer, plus your assignment questions. The 2-mark answers open right here.' },
 
   hero: {
-    eyebrow: 'End-sem · theory + numericals',
-    title: 'Your plan for Computer Networks',
-    titleBhai: 'Plan: Computer Networks',
-    titleGaali: 'CN ka paper hai, ab toh padh le',
-    text: 'Every question from last year\'s paper has its own topic with the full answer, diagram and a solved numerical. Unit 3 carries the most marks (3 two-markers, 2 five-markers and the Q12/Q13 choice), so it comes early in the plan.',
-    textBhai: 'Last year ke paper ka har sawaal ek topic hai: poora answer, diagram, solved numerical. Unit 3 ke sabse zyada marks hain, isliye plan mein pehle.',
-    textGaali: 'Last year ka poora paper yahan solved hai. Unit 3 se sabse zyada marks aate hain, wahi pehle kar. Phone rakh aur shuru ho ja.'
+    eyebrow: 'Exam tomorrow · first time? start here',
+    title: 'Computer Networks in one night',
+    titleBhai: 'Kal CN hai: aaj raat ka plan',
+    titleGaali: 'Kal CN hai, aaj raat phaad de',
+    text: 'Never studied CN before? Fine. Open the first topic: it explains the whole subject as one story (what happens when you open google.com), and every other topic is one step of that story. Then follow the plan top to bottom: last year’s questions first, they repeat. Tap any underlined word for a plain meaning.',
+    textBhai: 'Pehli baar CN dekh rahe ho? Koi baat nahi. Pehla topic kholo: poora subject ek kahani mein (google.com kholne pe kya hota hai). Phir plan upar se neeche. Last year ke sawaal pehle, wahi repeat hote hain. Underlined word pe tap karo, simple meaning milega.',
+    textGaali: 'Pehli baar dekh raha hai? Koi na. Pehla topic khol, poora CN ek kahani mein hai. Phir plan upar se neeche follow kar. Last year ke sawaal pehle, wahi aate hain. Phone side mein rakh.'
   },
 
   pattern: {
@@ -84,12 +84,12 @@ export default {
   },
 
   plan: [
-    { title: 'Start here', time: '≈ 10 min', why: 'The five components of data communication. Everything else builds on this.', ids: ['c0-basics'] },
-    { title: 'Last year\'s numericals (guaranteed marks)', time: '≈ 1.5 hrs', why: 'Subnet mask, CRC, TCP sequence numbers, UDP hex header, Nyquist/Shannon and Dijkstra. Pure method; learn the format.', ids: ['c2-subnet', 'c2-crc', 'c3-tcp', 'c3-udp', 'c1-signals', 'c2-routing'] },
-    { title: 'Section C 10-markers', time: '≈ 1.5 hrs', why: 'Q10 (OSI devices) and Q11 (sliding window) are compulsory; one of TCP/UDP is the choice.', ids: ['c1-osi', 'c1-devices', 'c2-sliding'] },
-    { title: 'Unit 3 theory (most marks)', time: '≈ 1.5 hrs', why: 'DNS, WWW and app protocols, cryptography, firewalls, IPv6, case studies.', ids: ['c3-dns', 'c3-app', 'c3-crypto', 'c3-firewall', 'c3-ipv6', 'c3-case'] },
-    { title: 'Unit 2 data link & network layer', time: '≈ 1.5 hrs', why: 'DLL functions, error detection, HDLC/PPP, multiple access, IP addressing, congestion.', ids: ['c2-dll', 'c2-error', 'c2-hdlc', 'c2-mac', 'c2-netlayer', 'c2-ipaddr', 'c2-congestion'] },
-    { title: 'Unit 1 basics', time: '≈ 1 hr', why: 'Network types, topologies, TCP/IP, design issues, media, multiplexing, wireless.', ids: ['c1-types', 'c1-topology', 'c1-tcpip', 'c1-design', 'c1-media', 'c1-mux', 'c1-wireless'] }
+    { title: 'Read first: understand the subject (no memorising)', time: '≈ 25 min', why: 'One story that connects every topic, plus the 5 components of communication. After this, every other topic is just "one step of the story".', ids: ['c0-story', 'c0-basics'] },
+    { title: 'Last year’s numericals (they repeat)', time: '≈ 1.5 hrs', why: 'Subnet mask, CRC, TCP sequence numbers, UDP hex header. Pure method: copy the format, practise once on paper.', ids: ['c2-subnet', 'c2-crc', 'c3-tcp', 'c3-udp'] },
+    { title: 'Compulsory 10-markers', time: '≈ 1.5 hrs', why: 'Q10 (OSI layers and devices) and Q11 (sliding window) are compulsory every year. Learn the diagram first, then the table.', ids: ['c1-osi', 'c1-devices', 'c2-sliding'] },
+    { title: 'Unit 3 short answers (easy marks)', time: '≈ 1 hr', why: 'DNS, WWW, firewall, cryptography: last year’s 2- and 5-markers. Read the 2-mark answer box for each.', ids: ['c3-dns', 'c3-app', 'c3-firewall', 'c3-crypto'] },
+    { title: '5-markers from Units 1 & 2', time: '≈ 1.5 hrs', why: 'Media, routing, signals (Nyquist/Shannon), topologies, OSI vs TCP/IP, error detection, ALOHA/CSMA, congestion.', ids: ['c1-media', 'c2-routing', 'c1-signals', 'c1-topology', 'c1-tcpip', 'c2-error', 'c2-mac', 'c2-congestion'] },
+    { title: 'If time is left', time: '≈ 1.5 hrs', why: 'Lower priority: read only the "idea" and the revise points of each.', ids: ['c3-ipv6', 'c2-ipaddr', 'c1-types', 'c1-design', 'c2-dll', 'c2-hdlc', 'c2-netlayer', 'c1-mux', 'c1-wireless', 'c3-case'] }
   ],
 
   tips: [

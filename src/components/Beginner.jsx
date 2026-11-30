@@ -110,12 +110,87 @@ export const PLAIN = {
   'false contouring': 'Fake bands/steps in smooth areas when there are too few gray levels.'
 };
 
-const KEYS = Object.keys(PLAIN).sort((a, b) => b.length - a.length);
-const RX = new RegExp('(^|[^\\w])(' + KEYS.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\w])', 'i');
+// Computer Networks gets its own dictionary: many DIP words (mask, noise, resolution, filter…) mean
+// something else here.
+export const PLAIN_CN = {
+  'noise': 'Unwanted random signal added on the way, like static on a phone line.',
+  'frequency': 'How many times a wave repeats per second (hertz).',
+  'nyquist': 'Max bit rate of a noiseless channel = 2 × bandwidth × log₂(levels).',
+  'shannon': 'Max data rate of a noisy channel = bandwidth × log₂(1 + SNR).',
+  'snr': 'Signal-to-noise ratio: how much stronger the signal is than the noise.',
+  'resolution': 'In DNS: finding the IP address for a name.',
+  'mask': 'Short for subnet mask: marks the network part of an IP address.',
+  'segmentation': 'TCP cutting a big message into numbered segments.',
+  'filter': 'In firewalls: checking packets against rules and dropping the bad ones.',
+  'redundancy': 'Extra check bits added so errors can be found.',
+  'compression': 'Making data smaller before sending it.',
+  'impulse': 'Impulse noise: sudden short spikes that corrupt several bits at once.',
+  'connectivity': 'Being able to reach other devices on the network.',
+  'protocol': 'A set of rules both sides follow so they understand each other, like grammar for computers.',
+  'packet': 'A small piece of data with a from/to IP address on it, like a posted envelope.',
+  'frame': 'A packet wrapped for one hop between two neighbouring devices, with MAC addresses and error-check bits.',
+  'segment': 'A numbered piece of your message made by TCP, so it can be put back in order.',
+  'datagram': 'An independent packet sent with no setup (used by IP and UDP).',
+  'host': 'A computer at the end of the network (your laptop, a web server), not a router.',
+  'router': 'A box that reads the IP address and sends the packet towards the right network. Your Wi-Fi box is one.',
+  'hub': 'An old, dumb box that copies every signal to every computer.',
+  'repeater': 'A box that boosts a weak signal so it can travel further.',
+  'bridge': 'Joins two parts of a LAN and lets a frame through only if it needs to cross.',
+  'gateway': 'A translator box between two networks that speak different protocols.',
+  'nic': 'Network Interface Card: the hardware in your device that plugs it into the network.',
+  'mac address': 'The fixed hardware ID burned into a network card (48 bits), like a person\'s name.',
+  'ip address': 'The logical address of a computer on the Internet, like a house address (e.g. 192.168.1.10).',
+  'port': 'A number that picks the app on a computer (80 = web, 25 = email), like a room number.',
+  'port number': 'A 16-bit number that picks the app on a computer (80 = web), like a room number.',
+  'header': 'Extra info a layer sticks in front of the data: addresses, numbers, flags. The envelope.',
+  'trailer': 'Info added at the END of a frame, usually error-check bits.',
+  'ack': 'Acknowledgement: a short "got it!" message back to the sender.',
+  'acknowledgement': 'A short "got it!" message back to the sender.',
+  'bandwidth': 'How wide the pipe is: the range of frequencies, or how much data fits per second.',
+  'throughput': 'How much data actually gets through per second.',
+  'latency': 'Delay: how long data takes to reach the other side.',
+  'bit rate': 'How many bits are sent per second.',
+  'baud rate': 'How many times per second the signal changes.',
+  'attenuation': 'The signal getting weaker as it travels, like a voice fading over distance.',
+  'topology': 'The shape of the wiring: line (bus), circle (ring), star, everyone-to-everyone (mesh).',
+  'lan': 'Local Area Network: one building or campus.',
+  'wan': 'Wide Area Network: across cities and countries, like the Internet.',
+  'osi': 'The 7-layer model (by ISO, 1984) that splits networking into 7 jobs.',
+  'tcp': 'The reliable delivery protocol: handshake, numbered pieces, resends what is lost.',
+  'udp': 'The fast, no-guarantee delivery protocol: just sends, no "got it" replies.',
+  'handshake': 'A short hello exchange to set up a connection before data (SYN, SYN+ACK, ACK).',
+  'subnet': 'A smaller network carved out of a bigger one.',
+  'subnet mask': 'Says which part of an IP address is the network and which is the computer, e.g. 255.255.255.0.',
+  'netmask': 'Same as subnet mask: marks the network part of an IP address.',
+  'routing table': 'A router\'s list: "to reach this network, send it out of that door".',
+  'dns': 'The Internet\'s phonebook: turns names like google.com into IP addresses.',
+  'http': 'The rules a browser and a website use to ask for and send web pages.',
+  'firewall': 'A security guard between your network and the Internet that blocks traffic not on the allowed list.',
+  'encryption': 'Scrambling a message with a key so only the right person can read it.',
+  'plaintext': 'The normal readable message before encryption.',
+  'ciphertext': 'The scrambled, unreadable message after encryption.',
+  'public key': 'A key everyone may know; used to lock (encrypt) messages for its owner.',
+  'private key': 'A key only its owner has; used to unlock messages or to sign.',
+  'checksum': 'A small number computed from the data so the receiver can check it arrived unchanged.',
+  'crc': 'Cyclic Redundancy Check: error-check bits made by binary division.',
+  'parity': 'One extra bit that makes the count of 1s even (or odd), to catch a flipped bit.',
+  'multiplexing': 'Letting many conversations share one wire, like many radio stations in one sky.',
+  'modulation': 'Putting data onto a wave by changing its height, speed or position.',
+  'congestion': 'A traffic jam in the network: too many packets, everything slows down.',
+  'hop': 'One jump from a device to the next device on the path.',
+  'broadcast': 'Sending to everyone on the network at once.',
+  'sliding window': 'The number of frames you may send before waiting for an ACK; it moves forward as ACKs arrive.',
+  'sequence number': 'The number written on each piece of data so it can be put back in order.',
+};
+
+const build = d => new RegExp('(^|[^\\w])(' + Object.keys(d).sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\w])', 'i');
+const RX_ALL = build(PLAIN), RX_CN = build(PLAIN_CN);
+const isCN = () => /^#\/cn(\/|$)/.test(location.hash);
+export const plainOf = k => (isCN() ? PLAIN_CN : PLAIN)[k];
 
 // Wrap the first time each term appears in this block (not inside code/tables headers/links).
 function markTerms(root, examDefs) {
-  const seen = new Set();
+  const seen = new Set(), RX = isCN() ? RX_CN : RX_ALL;
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode: n => n.parentElement.closest('pre,code,a,.term,.eli5,th,button') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
   });
@@ -165,7 +240,7 @@ export function TermCards({ scope, glossary = [] }) {
   return (
     <div className="term-card" role="tooltip" style={{ left, top: below ? c.y + 18 : undefined, bottom: below ? undefined : innerHeight - c.y + 18, width: w }}>
       <div className="tc-head"><span className="tc-glyph" aria-hidden="true">?</span><b>{c.k}</b></div>
-      <p className="tc-plain">{PLAIN[c.k]}</p>
+      <p className="tc-plain">{plainOf(c.k)}</p>
       {c.exam && <p className="tc-exam"><small>Exam line</small>{c.exam}</p>}
     </div>
   );
