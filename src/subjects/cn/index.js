@@ -5,6 +5,7 @@ import unit1 from './unit1';
 import unit2 from './unit2';
 import unit3 from './unit3';
 import formulas from './formulas';
+import FIG from './figs';
 
 // The 2025-26 end-semester paper (exact questions).
 const P = {
@@ -176,7 +177,7 @@ export default {
     ].map(([q, id]) => ({ q, id }))
   },
 
-  topics: [...unit1.topics, ...unit2.topics, ...unit3.topics],
+  topics: [...unit1.topics, ...unit2.topics, ...unit3.topics].map(t => (FIG[t.id] ? { ...t, dg: FIG[t.id] } : t)),
   cards: [...unit1.cards, ...unit2.cards, ...unit3.cards],
   glossary
 };

@@ -121,6 +121,7 @@ function Plot({ b }) {
 
 function Block({ b }) {
   if (b.h) return <div className="dg-h">{b.h}</div>;
+  if (b.svg) return <div className="dg-svg" dangerouslySetInnerHTML={{ __html: b.svg }} />; // trusted local figure markup
   if (b.matrix) return <Matrix b={b} />;
   if (b.bars) return <Bars b={b} />;
   if (b.plot) return <Plot b={b} />;

@@ -742,3 +742,46 @@ header.top .tabs .tab-more-btn:hover,header.top .tabs .tab-more-btn.on{color:var
 .legal-date{text-align:center}
 .foot-links{display:inline-flex;gap:14px}.foot-links a{color:inherit}
 @media (max-width:640px){.legal-art{float:none;width:100%;margin:0 0 16px}}
+
+/* ── CN exam figures (src/subjects/cn/figs.js): ink lines, notebook labels, draw-in on view ── */
+.dg-svg{margin:4px 0 12px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cn-svg{display:block;width:100%;min-width:540px;height:auto;font-family:inherit;--bad:#e5484d}
+.cn-svg text{fill:var(--text);font-size:13px}
+.cn-svg .ln{fill:none;stroke:var(--text);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.cn-svg .ac{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cn-svg path.ln.dim{opacity:.3}
+.cn-svg .u1s{stroke:var(--u1,#6d9cff);opacity:1}.cn-svg .u2s{stroke:var(--u2,#4cc777);opacity:1}.cn-svg .u3s{stroke:var(--u3,#b48cff);opacity:1}
+.cn-svg path.dash,.cn-svg .dash{stroke-dasharray:5 5}
+.cn-svg .mk{fill:var(--text)}.cn-svg .mka{fill:var(--accent)}
+.cn-svg .bx rect,.cn-svg .bx circle{fill:color-mix(in oklab,var(--surface-2) 88%,transparent);stroke:var(--text);stroke-width:1.3;stroke-opacity:.75}
+.cn-svg .bx.a rect,.cn-svg .bx.a circle{stroke:var(--accent);stroke-opacity:1;fill:color-mix(in oklab,var(--accent) 16%,var(--surface))}
+.cn-svg .bx.u1 rect,.cn-svg .bx.u1 circle{stroke:var(--u1,#6d9cff);stroke-opacity:1;fill:color-mix(in oklab,var(--u1,#6d9cff) 13%,var(--surface))}
+.cn-svg .bx.u2 rect,.cn-svg .bx.u2 circle{stroke:var(--u2,#4cc777);stroke-opacity:1;fill:color-mix(in oklab,var(--u2,#4cc777) 13%,var(--surface))}
+.cn-svg .bx.u3 rect,.cn-svg .bx.u3 circle{stroke:var(--u3,#b48cff);stroke-opacity:1;fill:color-mix(in oklab,var(--u3,#b48cff) 13%,var(--surface))}
+.cn-svg .bx.ok rect{stroke:var(--ok,#4cc777);stroke-opacity:1;fill:color-mix(in oklab,var(--ok,#4cc777) 14%,var(--surface))}
+.cn-svg .bx.bad rect{stroke:var(--bad);stroke-opacity:1;fill:color-mix(in oklab,var(--bad) 14%,var(--surface))}
+.cn-svg .bx.dim rect,.cn-svg .bx.dim circle{stroke:var(--muted);stroke-opacity:.6;fill:color-mix(in oklab,var(--surface-2) 60%,transparent)}
+.cn-svg .bx.dim text{fill:var(--muted)}
+.cn-svg .bx.dash rect{stroke-dasharray:6 5;fill:color-mix(in oklab,currentColor 3%,transparent)}
+.cn-svg .bt{font-weight:700;font-size:13px}.cn-svg .sm .bt{font-size:12px}.cn-svg .xs .bt{font:600 10.5px var(--mono)}
+.cn-svg .bs{font-size:10px;fill:var(--muted)}
+.cn-svg .b{font-weight:700}
+.cn-svg .mu{fill:var(--muted);font-size:11.5px}
+.cn-svg .mono{font-family:var(--mono);font-size:13px}
+.cn-svg .mu2{fill:var(--muted)}.cn-svg .ac2{fill:var(--accent);font-weight:700}.cn-svg .ok2{fill:var(--ok,#4cc777);font-weight:800}
+.cn-svg .big{font-size:16px;font-weight:800;fill:var(--strong)}
+.cn-svg .hn{font-family:Kalam,"Segoe Print",cursive;font-size:14px;fill:var(--accent)}
+.cn-svg .th{font:700 10.5px var(--mono);letter-spacing:.1em;fill:var(--muted)}
+.cn-svg .tm{font:10px var(--mono);fill:var(--muted)}
+.cn-svg .lb{font:600 11px var(--mono);fill:var(--text)}
+.cn-svg .w{font:700 13px var(--mono);fill:var(--muted)}
+.cn-svg .xx{fill:var(--bad);font-weight:800;font-size:16px}.cn-svg .xx2,.cn-svg .xx3{fill:var(--bad);font-family:Kalam,cursive;font-size:13.5px}
+/* draw-in: lines trace themselves, boxes and labels fade in, once the diagram is on screen */
+.dg .cn-svg .d{stroke-dasharray:1;stroke-dashoffset:1}
+.dg.in .cn-svg .d{animation:cn-draw .7s cubic-bezier(.65,0,.35,1) forwards;animation-delay:min(calc(var(--i,0) * 28ms),1.4s)}
+.dg .cn-svg .bx,.dg .cn-svg>text{opacity:0}
+.dg.in .cn-svg .bx,.dg.in .cn-svg>text{animation:cn-fade .45s ease forwards;animation-delay:min(calc(var(--i,0) * 28ms),1.4s)}
+@keyframes cn-draw{to{stroke-dashoffset:0}}
+@keyframes cn-fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.dg .cn-svg .d{stroke-dasharray:none;stroke-dashoffset:0;animation:none!important}.dg .cn-svg .bx,.dg .cn-svg>text{opacity:1;animation:none!important}}
+.cn-svg path.bad{fill:none;stroke:var(--bad);stroke-width:2.2;stroke-linecap:round}.cn-svg path.ok{fill:none;stroke:var(--ok,#4cc777);stroke-width:2}
